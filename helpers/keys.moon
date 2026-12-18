@@ -1,16 +1,9 @@
-import random from math
+rand = require "openssl.rand"
 
-generate_key = do
-  random_char = ->
-    switch random 1,3
-      when 1
-        random 65, 90
-      when 2
-        random 97, 122
-      when 3
-        random 48, 57
+-- A-Z, a-z, 0-9
+ALPHABET = { string.byte "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", 1, -1 }
 
-  (length) ->
-    string.char unpack [ random_char! for i=1,length ]
+generate_key = (length) ->
+  string.char unpack [ ALPHABET[1 + rand.uniform #ALPHABET] for i=1,length ]
 
 { :generate_key }

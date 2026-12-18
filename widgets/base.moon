@@ -6,12 +6,6 @@ import classnames from require "lapis.html"
 
 date = require "date"
 
--- is this even needed anymore?
-if ngx and ngx.worker
-  math.randomseed ngx.time! + ngx.worker.pid!
-else
-  math.randomseed os.time!
-
 class Base extends require "lapis.eswidget"
   @include "widgets.helpers"
   @include "widgets.asset_helpers"
